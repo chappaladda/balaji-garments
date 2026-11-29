@@ -3,6 +3,13 @@ const employeeService = require('../services/employeeService');
 class EmployeeController {
   getAll(req, res, next) {
     try {
+      // Strict Isolation: Staff can ONLY see their own employee record
+      if (req.user && req.user.role === 'staff') {
+        const emp = req.user.employee_id ? employeeService.getById(req.user.employee_id) : null;
+        const data = emp ? [emp] : [];
+        return res.json({ success: true, count: data.length, data });
+      }
+
       const { search, department, status, salary_type } = req.query;
       const employees = employeeService.getAll({ search, department, status, salary_type });
       res.json({ success: true, count: employees.length, data: employees });
@@ -13,6 +20,13 @@ class EmployeeController {
 
   getById(req, res, next) {
     try {
+      // Strict Isolation: Staff can ONLY fetch their own profile details
+      if (req.user && req.user.role === 'staff') {
+        if (parseInt(req.params.id, 10) !== req.user.employee_id) {
+          return res.status(403).json({ success: false, error: 'Access denied: You can only view your own profile.' });
+        }
+      }
+
       const emp = employeeService.getById(req.params.id);
       res.json({ success: true, data: emp });
     } catch (err) {

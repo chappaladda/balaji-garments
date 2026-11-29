@@ -1286,13 +1286,10 @@
 
           let empId = this.currentUser.employee_id;
           if (!empId) {
+            // When staff queries /employees, backend strictly returns only their own profile
             const empList = await api.get('/employees');
             if (empList.data && empList.data.length > 0) {
-              const matched = empList.data.find(e =>
-                e.full_name.toLowerCase().includes(this.currentUser.full_name.toLowerCase()) ||
-                e.phone === this.currentUser.phone
-              );
-              empId = matched ? matched.id : empList.data[0].id;
+              empId = empList.data[0].id;
             }
           }
 
@@ -1303,6 +1300,8 @@
             await this.loadTodayStatus();
             await this.loadCalendarData();
             await this.loadPayroll();
+          } else {
+            ui.showToast('No linked employee profile found for this staff account. Please contact Store Owner.', 'warning');
           }
         } catch (err) {
           console.error(err);

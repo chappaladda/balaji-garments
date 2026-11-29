@@ -138,6 +138,10 @@ async function runAllTests() {
     recordTest('Attendance Check-in (Valid GPS & Selfie)', true, `Distance: ${checkInValid.data.distance_meters}m from shop`);
 
     // Test 9: Attendance Rejection Outside Geofence (~5 km away)
+    // Clear attendance for today for emp 3 to ensure clean geofence test
+    const todayStr = new Date().toISOString().split('T')[0];
+    db.execute('DELETE FROM attendance WHERE employee_id = 3 AND date = ?', [todayStr]);
+
     const checkInOutside = await request('/attendance/check-in', {
       method: 'POST',
       body: {
