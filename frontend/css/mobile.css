@@ -1,0 +1,492 @@
+/* Balaji Garments - Mobile Native Responsive Stylesheet */
+
+/* Desktop defaults for elements that only appear on mobile */
+.bottom-nav {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.sidebar-close-btn {
+  display: none;
+}
+
+/* ==============================================================
+   TABLETS & SMARTPHONES (Width <= 960px)
+   ============================================================== */
+@media (max-width: 960px) {
+  /* Prevent horizontal scroll on document body */
+  body, #app-container, .main-wrapper {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Slide-out Mobile Navigation Drawer */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 85vw;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
+    border-right: none;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Sidebar Dark Backdrop */
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .sidebar-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Sidebar Header & Close Button */
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 18px;
+  }
+
+  .sidebar-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* Topbar Adjustments */
+  .topbar {
+    padding: 12px 16px;
+    min-height: 58px;
+  }
+
+  .topbar-left {
+    gap: 12px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 20px;
+    background: #f1f5f9;
+    border: 1px solid var(--border-color);
+  }
+
+  .page-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  #btn-quick-checkin {
+    display: none; /* Handled by bottom nav center button */
+  }
+
+  .shop-status-pill {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  /* Main Page Content Padding for Bottom Nav */
+  .page-content {
+    padding: 16px 14px calc(80px + env(safe-area-inset-bottom, 12px)) 14px;
+  }
+
+  /* Metrics Grid: Clean 2-column compact layout on phones */
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-bottom: 16px;
+  }
+
+  .metric-card {
+    padding: 12px 10px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .metric-info {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .metric-info h3 {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .metric-info .value {
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .metric-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Quick Actions Banner on Mobile */
+  .dash-quick-banner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 16px 14px !important;
+  }
+
+  .dash-quick-btns {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+
+  .dash-quick-btns .btn {
+    width: 100% !important;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Mobile Table Swipe Indicator */
+  .mobile-table-hint {
+    display: block !important;
+    font-size: 11px;
+    color: #2563eb;
+    font-weight: 600;
+    padding: 4px 6px 8px;
+    text-align: right;
+  }
+
+  /* Attendance Kiosk Stacking */
+  #kiosk-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  /* Form input grids collapse on phones without breaking stat bars or calendars */
+  form div[style*="grid-template-columns: 1fr 1fr"],
+  form div[style*="grid-template-columns:1fr 1fr"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* Touch-friendly Form Inputs */
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px !important; /* Prevents auto-zoom in iOS Safari */
+    min-height: 46px;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  /* Large Touch Buttons */
+  .btn {
+    min-height: 46px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 8px 14px;
+  }
+
+  /* Bottom Navigation Bar (Android & iOS Native App Style) */
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+    z-index: 999;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    padding: 8px 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .bottom-nav-item.active {
+    color: var(--blue-primary);
+    font-weight: 700;
+  }
+
+  .bottom-nav-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* Floating Kiosk Button in Bottom Bar */
+  .bottom-nav-kiosk {
+    position: relative;
+    top: -12px;
+  }
+
+  .bottom-kiosk-pill {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--navy-primary), var(--blue-primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    border: 3px solid #ffffff;
+  }
+
+  .bottom-nav-kiosk .bottom-nav-label {
+    margin-top: 2px;
+  }
+
+  /* Panels & Action Headers */
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .panel-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .panel-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  /* Modal as Bottom Sheet on Mobile */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    width: 100%;
+    max-height: 90vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    animation: slideUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideUpModal {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+  }
+
+  .modal-body {
+    padding: 18px 20px;
+  }
+
+  .modal-footer {
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)) 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+
+  /* Admin View Filters & Action Bars on Mobile */
+  .panel-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .panel-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .panel-actions .btn {
+    flex: 1 1 calc(50% - 4px) !important;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Data Table Horizontal Scroll Indicator */
+  .table-responsive {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: inset -8px 0 8px -8px rgba(0, 0, 0, 0.15);
+  }
+
+  .data-table th, .data-table td {
+    padding: 12px 14px;
+    white-space: nowrap;
+  }
+}
+
+/* ==============================================================
+   SMALL SMARTPHONES (Width <= 480px)
+   ============================================================== */
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; /* Keep crisp 2 columns on all phones */
+    gap: 8px !important;
+  }
+
+  .page-title {
+    font-size: 15px;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .shop-status-pill {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .login-wrapper {
+    padding: 14px 10px;
+    min-height: 100dvh;
+    align-items: center;
+  }
+
+  .login-card {
+    padding: 24px 16px;
+    border-radius: 20px;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.4);
+    max-width: 100%;
+  }
+
+  .login-logo-box {
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+
+  .login-logo h2 {
+    font-size: 20px;
+  }
+
+  .login-input-control {
+    height: 46px;
+    font-size: 14px;
+    padding-left: 40px;
+    padding-right: 42px;
+  }
+
+  .btn-admin-login {
+    height: 48px;
+    font-size: 14.5px;
+  }
+
+  .staff-redirect-card {
+    padding: 10px 12px;
+  }
+}
+
+/* ==============================================================
+   PRINT STYLESHEET
+   ============================================================== */
+@media print {
+  .sidebar, .topbar, .bottom-nav, .panel-actions, .btn, #toast-container, .mobile-menu-btn, .sidebar-backdrop {
+    display: none !important;
+  }
+
+  body, .main-wrapper, .page-content {
+    background-color: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .printable-slip {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    width: 100% !important;
+    page-break-inside: avoid;
+  }
+}

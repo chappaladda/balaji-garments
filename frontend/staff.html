@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#091a2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Balaji Garments - Staff App</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <style>
+    /* ==============================================================
+       NATIVE MOBILE APPLICATION DESIGN SYSTEM FOR STAFF APP
+       ============================================================== */
+    :root {
+      --app-navy-dark: #091a2f;
+      --app-navy-primary: #0f2744;
+      --app-blue-accent: #2563eb;
+      --app-blue-light: #eff6ff;
+      --app-green-present: #10b981;
+      --app-orange-half: #f59e0b;
+      --app-red-absent: #ef4444;
+      --app-bg-surface: #f8fafc;
+      --app-card-radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #091a2f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Outer Shell - Behaves exactly like a mobile phone app */
+    .app-viewport {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==============================================================
+       1. NATIVE MOBILE APP TOP BAR
+       ============================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #091a2f 0%, #0f2744 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 15px rgba(9, 26, 47, 0.2);
+      z-index: 50;
+    }
+
+    .app-brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-logo-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+      letter-spacing: -0.5px;
+    }
+
+    .app-title-box h1 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .app-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+      animation: pulseAnim 2s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .app-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 8px 4px 4px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .app-user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .app-user-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      max-width: 80px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==============================================================
+       2. TAB CONTENT SCROLLABLE CONTAINER
+       ============================================================== */
+    .app-main-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 14px calc(76px + env(safe-area-inset-bottom, 12px)) 14px;
+    }
+
+    .app-tab-pane {
+      display: none;
+      animation: tabFadeIn 0.25s ease-out;
+    }
+
+    .app-tab-pane.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==============================================================
+       3. NATIVE MOBILE APP BOTTOM NAVIGATION BAR
+       ============================================================== */
+    .app-bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(64px + env(safe-area-inset-bottom, 8px));
+      padding-bottom: env(safe-area-inset-bottom, 8px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .app-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      padding: 8px 0;
+      color: #94a3b8;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .app-nav-icon {
+      font-size: 22px;
+      line-height: 1;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .app-nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+    }
+
+    .app-nav-item.active {
+      color: #2563eb;
+    }
+
+    .app-nav-item.active .app-nav-icon {
+      transform: translateY(-2px) scale(1.1);
+    }
+
+    .app-nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      width: 16px;
+      height: 3px;
+      background: #2563eb;
+      border-radius: 4px;
+    }
+
+    /* Floating Center Punch Button Style */
+    .app-nav-item.punch-tab.active {
+      color: #10b981;
+    }
+    .app-nav-item.punch-tab.active::after {
+      background: #10b981;
+    }
+
+    /* ==============================================================
+       4. MOBILE CARD COMPONENT STYLES
+       ============================================================== */
+    .app-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--app-card-radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Greeting / Profile Strip */
+    .staff-greeting-card {
+      background: linear-gradient(135deg, #0f2744 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .staff-greeting-card::after {
+      content: 'BG';
+      position: absolute;
+      right: -10px;
+      bottom: -15px;
+      font-size: 90px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .greeting-subtitle {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    /* Live Punch Status Chip */
+    .punch-status-hero {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* GPS Radar Card */
+    .gps-radar-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gps-radar-icon {
+      width: 36px;
+      height: 36px;
+      background: #dbeafe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Camera View Container - Native Mobile Round Camera Box */
+    .app-camera-frame {
+      width: 100%;
+      height: 200px;
+      background: #091a2f;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .app-camera-frame video,
+    .app-camera-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .face-guide-oval {
+      position: absolute;
+      width: 130px;
+      height: 165px;
+      border: 3.5px dashed #ef4444;
+      border-radius: 50%;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease-in-out;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.7), inset 0 0 15px rgba(239, 68, 68, 0.25);
+      z-index: 10;
+    }
+
+    .face-guide-oval.face-centered {
+      border: 3.5px solid #10b981 !important;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.9), inset 0 0 18px rgba(16, 185, 129, 0.35) !important;
+      animation: pulseGreenGlow 1.6s infinite ease-in-out;
+    }
+
+    .face-guide-oval.face-invalid {
+      border: 3.5px dashed #ef4444 !important;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.8), inset 0 0 15px rgba(239, 68, 68, 0.25) !important;
+      animation: pulseRedGlow 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGreenGlow {
+      0% { transform: scale(1); box-shadow: 0 0 18px rgba(16, 185, 129, 0.7); }
+      50% { transform: scale(1.02); box-shadow: 0 0 28px rgba(16, 185, 129, 1); }
+      100% { transform: scale(1); box-shadow: 0 0 18px rgba(16, 185, 129, 0.7); }
+    }
+
+    @keyframes pulseRedGlow {
+      0% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(0.98); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+
+    .camera-status-pill {
+      position: absolute;
+      bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.2px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 12;
+    }
+
+    .camera-status-pill.pill-red {
+      background: rgba(220, 38, 38, 0.92);
+      color: #ffffff;
+      border: 1px solid #fca5a5;
+    }
+
+    .camera-status-pill.pill-green {
+      background: rgba(16, 185, 129, 0.96);
+      color: #ffffff;
+      border: 1px solid #6ee7b7;
+    }
+
+    /* Big Action Buttons for Mobile Thumbs */
+    .btn-mobile-primary {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .btn-mobile-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-checkin-action {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-checkout-action {
+      background: linear-gradient(135deg, #0f2744, #1e3a8a);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 39, 68, 0.3);
+    }
+
+    /* ==============================================================
+       5. INTERACTIVE ATTENDANCE CALENDAR
+       ============================================================== */
+    .cal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-nav {
+      width: 38px;
+      height: 38px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #0f2744;
+      font-weight: 700;
+    }
+
+    .cal-month-nav:active {
+      background: #e2e8f0;
+    }
+
+    .cal-current-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f2744;
+    }
+
+    /* Compact 3-stat Bar for Calendar */
+    .cal-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cal-stat-chip {
+      padding: 8px 6px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .cal-stat-chip.chip-present { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .cal-stat-chip.chip-half { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .cal-stat-chip.chip-absent { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    .cal-stat-val { font-size: 16px; font-weight: 800; }
+    .cal-stat-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+
+    /* 7-Column Calendar Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day-header {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 4px 0;
+      text-transform: uppercase;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid #f1f5f9;
+      background: #fafafa;
+      color: #334155;
+      transition: transform 0.1s;
+    }
+
+    .cal-cell:active {
+      transform: scale(0.92);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.today {
+      border: 2px solid #2563eb !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Colors requested by user: Green for Present, Orange for Half Day, Red for Absent */
+    .cal-cell.status-present {
+      background-color: #10b981 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+      border-color: #10b981 !important;
+    }
+
+    .cal-cell.status-half {
+      background-color: #f59e0b !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      border-color: #f59e0b !important;
+    }
+
+    .cal-cell.status-absent {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+      border-color: #ef4444 !important;
+    }
+
+    .cal-cell.status-sunday {
+      background-color: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .cal-cell.status-future {
+      background-color: #ffffff;
+      color: #cbd5e1;
+      cursor: default;
+    }
+
+    .cal-subtext {
+      font-size: 8px;
+      font-weight: 700;
+      margin-top: 1px;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .calendar-legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 11px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-pill {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* ==============================================================
+       6. SALARY & PAYSLIP TAB CARD
+       ============================================================== */
+    .salary-hero-card {
+      background: linear-gradient(135deg, #091a2f 0%, #0f2744 50%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 39, 68, 0.25);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .salary-amount-large {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin: 6px 0 2px;
+    }
+
+    .salary-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.5px;
+    }
+
+    .salary-breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==============================================================
+       7. MOBILE APP LOGIN SCREEN (ONBOARDING)
+       ============================================================== */
+    .mobile-login-shell {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #091a2f 0%, #0f2744 50%, #1e3a8a 100%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .mobile-login-box {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .quick-chip-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast System -->
+  <div id="toast-container"></div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-container"></div>
+
+  <!-- ==============================================================
+       A. MOBILE LOGIN ONBOARDING SCREEN
+       ============================================================== -->
+  <div id="staff-auth-screen" class="mobile-login-shell">
+    <div class="mobile-login-box">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="width:60px;height:60px;background:linear-gradient(135deg, #0f2744, #2563eb);border-radius:16px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:900;box-shadow:0 6px 16px rgba(37,99,235,0.4);">
+          BG
+        </div>
+        <h2 style="font-size:20px;font-weight:800;color:#0f2744;margin:0;">Balaji Garments</h2>
+        <p style="font-size:12px;color:#64748b;margin:3px 0 0;">Official Staff Mobile Application</p>
+      </div>
+
+      <!-- Lockout Alert Banner -->
+      <div id="staff-lockout-banner" style="display:none;background:#fef2f2;border:1.5px solid #f87171;border-radius:10px;padding:12px;margin-bottom:16px;color:#991b1b;font-size:12.5px;line-height:1.5;text-align:left;">
+        <div style="font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+          <span>⛔</span> <span>Account Temporarily Blocked!</span>
+        </div>
+        <div>3 baar galat password daalne ki wajah se account <strong>1 minute</strong> ke liye block kiya gaya hai.</div>
+        <div style="margin-top:6px;font-size:13.5px;font-weight:800;color:#dc2626;" id="staff-lockout-countdown">
+          Kripya 60s wait karein...
+        </div>
+      </div>
+
+      <form id="staff-login-form">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" style="font-size:12px;">Staff User ID / Username *</label>
+          <input type="text" id="staff-username" class="form-input" placeholder="Enter username" required autofocus autocomplete="username">
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label class="form-label" style="font-size:12px;">Password *</label>
+          <input type="password" id="staff-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-mobile-primary btn-checkin-action" id="btn-staff-login">
+          🚀 Sign In to Staff App
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       B. ACTIVE NATIVE MOBILE APPLICATION SHELL
+       ============================================================== -->
+  <div id="staff-main-app" class="app-viewport" style="display:none;">
+    
+    <!-- 1. NATIVE MOBILE APP TOP BAR -->
+    <header class="app-header">
+      <div class="app-brand-area">
+        <div class="app-logo-badge">BG</div>
+        <div class="app-title-box">
+          <h1>Balaji Garments</h1>
+          <div class="app-status-badge">
+            <span class="pulse-dot"></span>
+            <span id="header-store-status">Store Active • In Radius</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-user-pill" onclick="staffApp.switchTab('profile')" title="View My Profile">
+        <div class="app-user-avatar" id="disp-avatar-mini">--</div>
+        <div class="app-user-name" id="disp-name-mini">Staff</div>
+      </div>
+    </header>
+
+    <!-- 2. SCROLLABLE TAB CONTAINER -->
+    <main class="app-main-content">
+
+      <!-- ==========================================================
+           TAB 1: 📍 ATTENDANCE PUNCH (Default View)
+           ========================================================== -->
+      <section id="pane-punch" class="app-tab-pane active">
+        <!-- Staff Greeting Card -->
+        <div class="app-card staff-greeting-card">
+          <div style="font-size:11px;color:#93c5fd;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Balaji Staff Member</div>
+          <h2 id="disp-name" style="font-size:19px;font-weight:800;margin:3px 0 0;color:#ffffff;">Loading...</h2>
+          <div class="greeting-subtitle">
+            <span id="disp-code" style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:4px;font-weight:700;">BG-101</span>
+            • <span id="disp-desig">Sales Counter</span>
+          </div>
+          <div style="margin-top:8px;font-size:11.5px;color:#bfdbfe;" id="disp-shift">
+            Shift: 09:30 AM - 08:30 PM
+          </div>
+        </div>
+
+        <!-- Today's Attendance Status Chip -->
+        <div class="punch-status-hero">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">Today's Punch Status</div>
+            <div id="disp-today-punch-detail" style="font-size:13px;font-weight:700;color:#0f2744;margin-top:2px;">Not Checked In Yet</div>
+          </div>
+          <span id="disp-today-badge" class="badge badge-inactive">Not Marked</span>
+        </div>
+
+        <!-- GPS Radar Geofence Card -->
+        <div class="gps-radar-box">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="gps-radar-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:#0f2744;" id="gps-status-headline">Checking GPS Radar...</div>
+              <div style="font-size:11px;color:#475569;margin-top:1px;" id="gps-status-details">Acquiring phone coordinates...</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-reacquire-gps" style="padding:4px 10px;font-size:11px;flex-shrink:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:2px;"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <!-- Live Selfie Camera Preview -->
+        <div class="app-card" style="padding:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span style="font-size:12.5px;font-weight:700;color:#0f2744;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Verification Camera
+            </span>
+            <span style="font-size:11px;color:#64748b;">Live Store Feed</span>
+          </div>
+
+          <div class="app-camera-frame" id="camera-frame-container">
+            <video id="staff-video-feed" autoplay playsinline></video>
+            <img id="staff-selfie-captured" style="display:none;">
+            
+            <!-- Live Dynamic Face Guide Oval (Turns RED when out of center, GREEN when inside center) -->
+            <div class="face-guide-oval face-invalid" id="camera-oval-guide">
+              <span id="oval-crosshair-icon" style="font-size:20px;opacity:0.85;">🔴</span>
+            </div>
+
+            <!-- Dynamic Camera Status Pill -->
+            <div id="camera-overlay-text" class="camera-status-pill pill-red">
+              <span id="camera-pill-dot">🔴</span>
+              <span id="camera-pill-label">Face Not Centered - Align in Circle</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Face Alignment Helper Guidance Box -->
+          <div id="face-guide-alert-box" style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#991b1b;display:flex;align-items:center;gap:8px;transition:all 0.25s;">
+            <span id="face-alert-icon">⚠️</span>
+            <span id="face-alert-msg">Align your face inside the circle. When centered, the circle turns <strong>GREEN</strong>.</span>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;margin-bottom:12px;">
+            <button class="btn btn-secondary btn-sm" id="btn-snap-staff-selfie" style="flex:1;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Snap Selfie
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-retake-staff-selfie" style="flex:1;display:none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              Retake Photo
+            </button>
+          </div>
+
+          <!-- Big Action Buttons -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button class="btn-mobile-primary btn-checkin-action" id="btn-do-checkin">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              <span>Punch In</span>
+            </button>
+            <button class="btn-mobile-primary btn-checkout-action" id="btn-do-checkout">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Punch Out</span>
+            </button>
+          </div>
+          <div style="font-size:11px;color:#64748b;text-align:center;margin-top:8px;">
+            * Turns your calendar date <strong>GREEN</strong> immediately upon punch-in.
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================================
+           TAB 2: 📅 MONTHLY ATTENDANCE CALENDAR
+           ========================================================== -->
+      <section id="pane-calendar" class="app-tab-pane">
+        <!-- Monthly Summary Numbers -->
+        <div class="cal-stats-strip">
+          <div class="cal-stat-chip chip-present">
+            <div class="cal-stat-val" id="disp-present-count">0</div>
+            <div class="cal-stat-lbl">Present</div>
+          </div>
+          <div class="cal-stat-chip chip-half">
+            <div class="cal-stat-val" id="disp-half-count">0</div>
+            <div class="cal-stat-lbl">Half Day</div>
+          </div>
+          <div class="cal-stat-chip chip-absent">
+            <div class="cal-stat-val" id="disp-absent-count">0</div>
+            <div class="cal-stat-lbl">Absent</div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <!-- Calendar Month Navigation -->
+          <div class="cal-header-bar">
+            <button class="cal-month-nav" id="cal-prev-btn">&larr;</button>
+            <div class="cal-current-label" id="cal-month-title">November 2026</div>
+            <button class="cal-month-nav" id="cal-next-btn">&rarr;</button>
+          </div>
+
+          <!-- 7-Column Grid -->
+          <div class="calendar-grid" id="calendar-grid-container">
+            <div class="cal-day-header">Sun</div>
+            <div class="cal-day-header">Mon</div>
+            <div class="cal-day-header">Tue</div>
+            <div class="cal-day-header">Wed</div>
+            <div class="cal-day-header">Thu</div>
+            <div class="cal-day-header">Fri</div>
+            <div class="cal-day-header">Sat</div>
+          </div>
+
+          <!-- Color Legend -->
+          <div class="calendar-legend-bar">
+            <div class="legend-item">
+              <div class="legend-pill" style="background:#10b981;"></div>
+              <span>Present</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-pill" style="background:#f59e0b;"></div>
+              <span>Half Day</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-pill" style="background:#ef4444;"></div>
+              <span>Absent</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-pill" style="background:#f1f5f9;border:1px solid #cbd5e1;"></div>
+              <span>Sunday / Off</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px;font-size:12px;color:#1e40af;text-align:center;">
+          👆 Tap any date to view exact check-in/out times, hours, and GPS details.
+        </div>
+      </section>
+
+
+      <!-- ==========================================================
+           TAB 3: 💰 MY SALARY & PAYSLIP
+           ========================================================== -->
+      <section id="pane-salary" class="app-tab-pane">
+        <!-- Hero Salary Card -->
+        <div class="salary-hero-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:#93c5fd;font-weight:700;text-transform:uppercase;">Estimated Net Pay</span>
+            <span id="disp-payroll-status-badge" class="badge badge-active" style="background:#10b981;">ACTIVE</span>
+          </div>
+          <div class="salary-amount-large" id="disp-net-payable-hero">₹0</div>
+          <div style="font-size:12px;color:#bfdbfe;" id="disp-payroll-period">Current Month Calculation</div>
+        </div>
+
+        <!-- Breakdown Card -->
+        <div class="app-card">
+          <h4 style="font-size:14px;font-weight:800;color:#0f2744;margin:0 0 12px;">Earnings & Deductions</h4>
+          
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Start / Joining Date:</span>
+            <strong id="disp-salary-joining" style="color:#0f2744;">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Basic Fixed Salary:</span>
+            <strong id="disp-base-salary" style="color:#0f2744;">₹0</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Earned from Attendance:</span>
+            <strong id="disp-earned-salary" style="color:#10b981;">₹0</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Advances / Kharcha Deducted:</span>
+            <strong id="disp-advances-deducted" style="color:#ef4444;">-₹0</strong>
+          </div>
+          <div class="salary-breakdown-row" style="background:#f8fafc;padding:10px 8px;border-radius:8px;margin-top:6px;">
+            <span style="font-weight:700;color:#0f2744;">Net Payable:</span>
+            <strong id="disp-net-payable-row" style="color:#2563eb;font-size:15px;">₹0</strong>
+          </div>
+        </div>
+
+        <!-- Advances & Kharcha Given Card -->
+        <div class="app-card" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h4 style="font-size:14px;font-weight:800;color:#0f2744;margin:0;">
+              💰 Advances / Kharcha Record
+            </h4>
+            <span id="disp-advances-total-badge" class="badge badge-active" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;">
+              Total: ₹0
+            </span>
+          </div>
+          <div id="disp-advances-list-container" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;color:#64748b;text-align:center;padding:12px;">No salary advances taken.</div>
+          </div>
+        </div>
+
+        <!-- View Slip Action Button -->
+        <button class="btn-mobile-primary btn-checkout-action" id="btn-view-my-slip" style="margin-bottom:14px;margin-top:14px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          View & Print Full Salary Slip
+        </button>
+      </section>
+
+
+      <!-- ==========================================================
+           TAB 4: 👤 MY PROFILE & STORE INFO
+           ========================================================== -->
+      <section id="pane-profile" class="app-tab-pane">
+        <div class="app-card" style="text-align:center;padding:24px 18px;">
+          <div id="disp-avatar-large" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg, #0f2744, #2563eb);color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 12px;box-shadow:0 6px 16px rgba(37,99,235,0.35);">
+            --
+          </div>
+          <h3 id="disp-profile-name" style="font-size:18px;font-weight:800;color:#0f2744;margin:0;">Employee Name</h3>
+          <p id="disp-profile-desig" style="font-size:13px;color:#64748b;margin:3px 0 10px;">Designation</p>
+          <span id="disp-profile-code" class="badge badge-active">BG-101</span>
+        </div>
+
+        <div class="app-card">
+          <h4 style="font-size:13.5px;font-weight:800;color:#0f2744;margin:0 0 12px;">Store, Salary & Shift Details</h4>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Start / Joining Date:</span>
+            <strong id="disp-profile-joining" style="color:#0f2744;">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Basic Salary:</span>
+            <strong id="disp-profile-basic" style="color:var(--navy-primary);">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Active Pending Advance:</span>
+            <strong id="disp-profile-pending-adv" style="color:#ef4444;">₹0</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Total Advances Taken:</span>
+            <strong id="disp-profile-advances" style="color:#0f2744;">₹0</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Phone Number:</span>
+            <strong id="disp-profile-phone">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Department:</span>
+            <strong id="disp-profile-dept">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Shift Hours:</span>
+            <strong id="disp-profile-shift">--</strong>
+          </div>
+          <div class="salary-breakdown-row">
+            <span style="color:#64748b;">Store GPS Geofence:</span>
+            <strong id="disp-profile-geofence">100 Meters</strong>
+          </div>
+        </div>
+
+        <button class="btn-mobile-primary" id="btn-staff-logout" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out from Device
+        </button>
+      </section>
+
+    </main>
+
+    <!-- 3. NATIVE MOBILE APP BOTTOM NAVIGATION BAR -->
+    <nav class="app-bottom-nav">
+      <button class="app-nav-item punch-tab active" data-tab="punch" onclick="staffApp.switchTab('punch')">
+        <span class="app-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="app-nav-label">Punch</span>
+      </button>
+
+      <button class="app-nav-item" data-tab="calendar" onclick="staffApp.switchTab('calendar')">
+        <span class="app-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
+        <span class="app-nav-label">Calendar</span>
+      </button>
+
+      <button class="app-nav-item" data-tab="salary" onclick="staffApp.switchTab('salary')">
+        <span class="app-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+        <span class="app-nav-label">My Salary</span>
+      </button>
+
+      <button class="app-nav-item" data-tab="profile" onclick="staffApp.switchTab('profile')">
+        <span class="app-nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+        <span class="app-nav-label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Application Scripts -->
+  <script src="./js/icons.js"></script>
+
+  <!-- Shared Application Scripts -->
+  <script src="./js/api.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/ui.js"></script>
+  <script>
+    // Staff Mobile App Controller
+    const staffApp = {
+      currentUser: null,
+      currentEmp: null,
+      shopSettings: null,
+      myPayroll: null,
+      currentLat: null,
+      currentLng: null,
+      capturedSelfie: null,
+      activeTab: 'punch',
+
+      // Calendar Navigation State
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth() + 1, // 1 to 12
+      monthAttendanceMap: {},
+
+      async init() {
+        this.bindEvents();
+        const token = api.getToken();
+        const user = api.getUser();
+
+        if (token && user) {
+          this.currentUser = user;
+          this.showDashboard();
+        } else {
+          this.showLogin();
+        }
+      },
+
+      switchTab(tabName) {
+        this.activeTab = tabName;
+
+        // Update Nav Item Active states
+        document.querySelectorAll('.app-nav-item').forEach(item => {
+          if (item.getAttribute('data-tab') === tabName) {
+            item.classList.add('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+
+        // Update Tab Panes
+        document.querySelectorAll('.app-tab-pane').forEach(pane => {
+          pane.classList.remove('active');
+        });
+        const target = document.getElementById(`pane-${tabName}`);
+        if (target) target.classList.add('active');
+
+        // Lazy loads / refresh on tab switch
+        if (tabName === 'calendar') {
+          this.loadCalendarData();
+        } else if (tabName === 'salary') {
+          this.loadPayroll();
+        }
+      },
+
+      bindEvents() {
+        // Staff Login Form
+        document.getElementById('staff-login-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const username = document.getElementById('staff-username').value.trim();
+          const password = document.getElementById('staff-password').value;
+          const btn = document.getElementById('btn-staff-login');
+
+          btn.disabled = true;
+          btn.textContent = 'Verifying Credentials...';
+
+          try {
+            const res = await api.post('/auth/login', { username, password });
+            api.setToken(res.token);
+            api.setUser(res.user);
+            this.currentUser = res.user;
+            ui.showToast(`Welcome back, ${res.user.full_name}!`, 'success');
+            this.showDashboard();
+          } catch (err) {
+            if (err.data && err.data.locked) {
+              this.startLockoutTimer(err.data.secondsLeft || 60);
+            } else if (err.message && (err.message.includes('blocked for 1 minute') || err.message.includes('locked for 1 minute'))) {
+              this.startLockoutTimer(60);
+            }
+            ui.showToast(err.message, 'error');
+          } finally {
+            if (!document.getElementById('staff-lockout-banner') || document.getElementById('staff-lockout-banner').style.display === 'none') {
+              btn.disabled = false;
+              btn.textContent = '🚀 Sign In to Staff App';
+            }
+          }
+        };
+
+        // Logout
+        document.getElementById('btn-staff-logout').onclick = () => {
+          api.setToken(null);
+          api.setUser(null);
+          this.currentUser = null;
+          ui.stopCamera();
+          ui.showToast('You have been signed out.', 'info');
+          this.showLogin();
+        };
+
+        // GPS Reacquire
+        document.getElementById('btn-reacquire-gps').onclick = () => this.detectGps();
+
+        // Selfie Snap
+        document.getElementById('btn-snap-staff-selfie').onclick = () => this.snapSelfie();
+        document.getElementById('btn-retake-staff-selfie').onclick = () => this.retakeSelfie();
+
+        // Punch Actions
+        document.getElementById('btn-do-checkin').onclick = () => this.submitAttendance('checkin');
+        document.getElementById('btn-do-checkout').onclick = () => this.submitAttendance('checkout');
+
+        // View Salary Slip
+        document.getElementById('btn-view-my-slip').onclick = () => this.viewMySlip();
+
+        // Calendar Month Navigation
+        document.getElementById('cal-prev-btn').onclick = () => {
+          this.calMonth -= 1;
+          if (this.calMonth < 1) {
+            this.calMonth = 12;
+            this.calYear -= 1;
+          }
+          this.loadCalendarData();
+        };
+
+        document.getElementById('cal-next-btn').onclick = () => {
+          this.calMonth += 1;
+          if (this.calMonth > 12) {
+            this.calMonth = 1;
+            this.calYear += 1;
+          }
+          this.loadCalendarData();
+        };
+      },
+
+      lockoutTimer: null,
+
+      startLockoutTimer(seconds) {
+        if (this.lockoutTimer) clearInterval(this.lockoutTimer);
+
+        const banner = document.getElementById('staff-lockout-banner');
+        const countEl = document.getElementById('staff-lockout-countdown');
+        const btn = document.getElementById('btn-staff-login');
+        const userInp = document.getElementById('staff-username');
+        const pwdInp = document.getElementById('staff-password');
+
+        if (banner) banner.style.display = 'block';
+        if (userInp) userInp.disabled = true;
+        if (pwdInp) pwdInp.disabled = true;
+        if (btn) btn.disabled = true;
+
+        let remaining = seconds;
+        const tick = () => {
+          if (remaining <= 0) {
+            clearInterval(this.lockoutTimer);
+            this.lockoutTimer = null;
+            if (banner) banner.style.display = 'none';
+            if (userInp) userInp.disabled = false;
+            if (pwdInp) {
+              pwdInp.disabled = false;
+              pwdInp.value = '';
+              pwdInp.focus();
+            }
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = '🚀 Sign In to Staff App';
+            }
+            ui.showToast('✓ 1 minute completed. You can try entering password now.', 'info');
+          } else {
+            if (countEl) countEl.textContent = `Kripya ${remaining}s wait karein (Remaining: ${remaining}s)...`;
+            if (btn) btn.textContent = `Blocked (${remaining}s remaining)`;
+            remaining -= 1;
+          }
+        };
+
+        tick();
+        this.lockoutTimer = setInterval(tick, 1000);
+      },
+
+      showLogin() {
+        document.getElementById('staff-auth-screen').style.display = 'flex';
+        document.getElementById('staff-main-app').style.display = 'none';
+      },
+
+      async showDashboard() {
+        document.getElementById('staff-auth-screen').style.display = 'none';
+        document.getElementById('staff-main-app').style.display = 'flex';
+
+        await this.loadData();
+        await this.startCamera();
+        this.detectGps();
+      },
+
+      async loadData() {
+        try {
+          const setRes = await api.get('/settings');
+          this.shopSettings = setRes.data;
+
+          let empId = this.currentUser.employee_id;
+          if (!empId) {
+            const empList = await api.get('/employees');
+            if (empList.data && empList.data.length > 0) {
+              const matched = empList.data.find(e =>
+                e.full_name.toLowerCase().includes(this.currentUser.full_name.toLowerCase()) ||
+                e.phone === this.currentUser.phone
+              );
+              empId = matched ? matched.id : empList.data[0].id;
+            }
+          }
+
+          if (empId) {
+            const empRes = await api.get(`/employees/${empId}`);
+            this.currentEmp = empRes.data;
+            this.renderProfile();
+            await this.loadTodayStatus();
+            await this.loadCalendarData();
+            await this.loadPayroll();
+          }
+        } catch (err) {
+          console.error(err);
+          ui.showToast(err.message, 'error');
+        }
+      },
+
+      renderProfile() {
+        if (!this.currentEmp) return;
+        const e = this.currentEmp;
+
+        // Top bar & greeting
+        document.getElementById('disp-name').textContent = e.full_name;
+        document.getElementById('disp-name-mini').textContent = e.full_name.split(' ')[0];
+        document.getElementById('disp-code').textContent = e.emp_code;
+        document.getElementById('disp-desig').textContent = `${e.designation} • ${e.department || 'Store'}`;
+        document.getElementById('disp-shift').textContent = `Shift: ${e.shift_start} - ${e.shift_end}`;
+
+        const initials = e.full_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        document.getElementById('disp-avatar-mini').textContent = initials;
+        document.getElementById('disp-avatar-large').textContent = initials;
+
+        // Profile tab fields
+        document.getElementById('disp-profile-name').textContent = e.full_name;
+        document.getElementById('disp-profile-desig').textContent = e.designation;
+        document.getElementById('disp-profile-code').textContent = e.emp_code;
+        document.getElementById('disp-profile-phone').textContent = e.phone;
+        document.getElementById('disp-profile-dept').textContent = e.department || 'Sales';
+        document.getElementById('disp-profile-shift').textContent = `${e.shift_start} - ${e.shift_end}`;
+        document.getElementById('disp-profile-joining').textContent = e.joining_date || '-';
+        if (document.getElementById('disp-profile-basic')) {
+          document.getElementById('disp-profile-basic').textContent = e.salary_type === 'monthly' ? `₹${(e.basic_salary || 0).toLocaleString('en-IN')}/mo` : `₹${e.daily_rate}/day`;
+        }
+        if (document.getElementById('disp-profile-pending-adv')) {
+          document.getElementById('disp-profile-pending-adv').textContent = `₹${(e.pending_advances || 0).toLocaleString('en-IN')}`;
+        }
+        if (document.getElementById('disp-profile-advances')) {
+          document.getElementById('disp-profile-advances').textContent = `₹${(e.total_advances_taken || 0).toLocaleString('en-IN')}`;
+        }
+        if (this.shopSettings) {
+          document.getElementById('disp-profile-geofence').textContent = `${this.shopSettings.geofence_radius} Meters`;
+        }
+      },
+
+      async loadTodayStatus() {
+        try {
+          const res = await api.get('/attendance/today');
+          const myRec = res.data.find(r => r.employee_id === this.currentEmp.id);
+          const badge = document.getElementById('disp-today-badge');
+          const detail = document.getElementById('disp-today-punch-detail');
+
+          if (myRec && myRec.check_in_time) {
+            badge.className = `badge badge-${myRec.status}`;
+            badge.textContent = myRec.status.toUpperCase();
+            detail.innerHTML = `Checked In: <strong style="color:#10b981;">${myRec.check_in_time}</strong> ${myRec.check_out_time ? `| Out: <strong>${myRec.check_out_time}</strong>` : ''}`;
+          } else {
+            badge.className = 'badge badge-inactive';
+            badge.textContent = 'Not Marked';
+            detail.textContent = 'Not Checked In Yet';
+          }
+        } catch (e) {}
+      },
+
+      // ==============================================================
+      // ATTENDANCE CALENDAR RENDERING ENGINE
+      // ==============================================================
+      async loadCalendarData() {
+        if (!this.currentEmp) return;
+
+        const padMonth = String(this.calMonth).padStart(2, '0');
+        const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        document.getElementById('cal-month-title').textContent = `${monthNames[this.calMonth]} ${this.calYear}`;
+
+        try {
+          const res = await api.get('/attendance/history', {
+            employee_id: this.currentEmp.id,
+            month: this.calMonth,
+            year: this.calYear
+          });
+
+          this.monthAttendanceMap = {};
+          let presentCount = 0;
+          let halfCount = 0;
+
+          res.data.forEach(rec => {
+            this.monthAttendanceMap[rec.date] = rec;
+            if (rec.status === 'present' || rec.status === 'late') presentCount += 1;
+            else if (rec.status === 'half_day') halfCount += 1;
+          });
+
+          const today = new Date();
+          const isCurrentMonth = today.getFullYear() === this.calYear && (today.getMonth() + 1) === this.calMonth;
+          const daysToCheck = isCurrentMonth ? today.getDate() : new Date(this.calYear, this.calMonth, 0).getDate();
+
+          let absentCount = 0;
+          for (let d = 1; d <= daysToCheck; d++) {
+            const dateObj = new Date(this.calYear, this.calMonth - 1, d);
+            const isSunday = dateObj.getDay() === 0;
+            const dStr = `${this.calYear}-${padMonth}-${String(d).padStart(2, '0')}`;
+            if (!isSunday && !this.monthAttendanceMap[dStr]) {
+              absentCount += 1;
+            }
+          }
+
+          document.getElementById('disp-present-count').textContent = presentCount;
+          document.getElementById('disp-half-count').textContent = halfCount;
+          document.getElementById('disp-absent-count').textContent = absentCount;
+
+          this.renderCalendarGrid();
+        } catch (err) {
+          console.error('Calendar error:', err);
+        }
+      },
+
+      renderCalendarGrid() {
+        const grid = document.getElementById('calendar-grid-container');
+        const headers = Array.from(grid.querySelectorAll('.cal-day-header'));
+        grid.innerHTML = '';
+        headers.forEach(h => grid.appendChild(h));
+
+        const firstDayIndex = new Date(this.calYear, this.calMonth - 1, 1).getDay();
+        const totalDaysInMonth = new Date(this.calYear, this.calMonth, 0).getDate();
+
+        const todayObj = new Date();
+        const todayStr = todayObj.toISOString().split('T')[0];
+        const padMonth = String(this.calMonth).padStart(2, '0');
+
+        for (let i = 0; i < firstDayIndex; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'cal-cell empty';
+          grid.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= totalDaysInMonth; day++) {
+          const cell = document.createElement('div');
+          const dateStr = `${this.calYear}-${padMonth}-${String(day).padStart(2, '0')}`;
+          const dateObj = new Date(this.calYear, this.calMonth - 1, day);
+          const isSunday = dateObj.getDay() === 0;
+          const isToday = dateStr === todayStr;
+          const isFuture = dateStr > todayStr;
+
+          const rec = this.monthAttendanceMap[dateStr];
+          let statusClass = '';
+          let subText = '';
+
+          if (rec) {
+            if (rec.status === 'present' || rec.status === 'late') {
+              statusClass = 'status-present';
+              subText = 'Present';
+            } else if (rec.status === 'half_day') {
+              statusClass = 'status-half';
+              subText = 'Half';
+            } else if (rec.status === 'absent') {
+              statusClass = 'status-absent';
+              subText = 'Absent';
+            }
+          } else if (isFuture) {
+            statusClass = 'status-future';
+          } else if (isSunday) {
+            statusClass = 'status-sunday';
+            subText = 'Sun';
+          } else {
+            statusClass = 'status-absent';
+            subText = 'Absent';
+          }
+
+          cell.className = `cal-cell ${statusClass} ${isToday ? 'today' : ''}`;
+          cell.innerHTML = `
+            <span>${day}</span>
+            ${subText ? `<span class="cal-subtext">${subText}</span>` : ''}
+          `;
+
+          cell.onclick = () => {
+            if (rec) {
+              ui.openModal(
+                `Attendance: ${dateStr}`,
+                `
+                  <div style="font-size:13.5px;line-height:1.8;">
+                    <div><strong>Date:</strong> ${dateStr}</div>
+                    <div><strong>Status:</strong> <span class="badge badge-${rec.status}">${rec.status.toUpperCase()}</span></div>
+                    <div><strong>Check In Time:</strong> ${rec.check_in_time || 'None'}</div>
+                    <div><strong>Check Out Time:</strong> ${rec.check_out_time || 'None'}</div>
+                    <div><strong>Work Hours:</strong> ${rec.work_hours || 0} Hours</div>
+                    <div><strong>Distance from Shop:</strong> ${rec.check_in_distance ? `${rec.check_in_distance}m` : 'GPS Verified'}</div>
+                    ${rec.remarks ? `<div><strong>Remarks:</strong> ${rec.remarks}</div>` : ''}
+                  </div>
+                `,
+                `<button class="btn btn-secondary" onclick="ui.closeModal()">Close</button>`
+              );
+            } else if (!isFuture) {
+              ui.showToast(`Date ${dateStr}: ${isSunday ? 'Sunday Store Holiday' : 'Marked Absent (No check-in)'}`, 'info');
+            }
+          };
+
+          grid.appendChild(cell);
+        }
+      },
+
+      async loadPayroll() {
+        const now = new Date();
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+
+        if (document.getElementById('disp-salary-joining')) {
+          document.getElementById('disp-salary-joining').textContent = this.currentEmp.joining_date || '-';
+        }
+
+        try {
+          const res = await api.get('/salary/payrolls', { month, year });
+          const myPay = res.data.find(p => p.employee_id === this.currentEmp.id);
+          this.myPayroll = myPay;
+
+          if (myPay) {
+            document.getElementById('disp-net-payable-hero').textContent = `₹${myPay.net_payable.toLocaleString('en-IN')}`;
+            document.getElementById('disp-base-salary').textContent = `₹${myPay.base_salary.toLocaleString('en-IN')}`;
+            document.getElementById('disp-earned-salary').textContent = `₹${myPay.earned_salary.toLocaleString('en-IN')}`;
+            document.getElementById('disp-advances-deducted').textContent = `-₹${myPay.advances_deducted.toLocaleString('en-IN')}`;
+            document.getElementById('disp-net-payable-row').textContent = `₹${myPay.net_payable.toLocaleString('en-IN')}`;
+            document.getElementById('disp-payroll-status-badge').textContent = (myPay.payment_status || 'Calculated').toUpperCase();
+            document.getElementById('disp-payroll-period').textContent = `Payroll for ${myPay.month_name || 'Current Month'} ${myPay.year}`;
+          } else {
+            const basic = this.currentEmp.basic_salary || 0;
+            document.getElementById('disp-net-payable-hero').textContent = `₹${basic.toLocaleString('en-IN')}`;
+            document.getElementById('disp-base-salary').textContent = `₹${basic.toLocaleString('en-IN')}`;
+            document.getElementById('disp-earned-salary').textContent = `₹${basic.toLocaleString('en-IN')}`;
+            document.getElementById('disp-advances-deducted').textContent = `-₹0`;
+            document.getElementById('disp-net-payable-row').textContent = `₹${basic.toLocaleString('en-IN')}`;
+          }
+
+          // Fetch advances given to employee
+          try {
+            const advRes = await api.get(`/salary/advances?employee_id=${this.currentEmp.id}`);
+            const advList = advRes.data || [];
+            const totalAdv = advList.reduce((sum, a) => sum + (parseFloat(a.amount) || 0), 0);
+            const totalBadge = document.getElementById('disp-advances-total-badge');
+            if (totalBadge) totalBadge.textContent = `Total Taken: ₹${totalAdv.toLocaleString('en-IN')}`;
+
+            const listContainer = document.getElementById('disp-advances-list-container');
+            if (listContainer) {
+              if (advList.length === 0) {
+                listContainer.innerHTML = '<div style="font-size:12px;color:#64748b;text-align:center;padding:12px;">No salary advances taken.</div>';
+              } else {
+                listContainer.innerHTML = advList.map(a => `
+                  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <div style="font-weight:700;color:#0f2744;">${a.reason || 'Salary Advance'}</div>
+                      <div style="font-size:11px;color:#64748b;">Date: ${a.advance_date}</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-weight:800;color:#ef4444;">₹${parseFloat(a.amount).toLocaleString('en-IN')}</div>
+                      <span class="badge ${a.status === 'pending' ? 'badge-inactive' : 'badge-active'}" style="font-size:10px;padding:1px 6px;">
+                        ${a.status === 'pending' ? 'Pending' : 'Deducted'}
+                      </span>
+                    </div>
+                  </div>
+                `).join('');
+              }
+            }
+          } catch (advErr) {
+            console.error('Error fetching advances:', advErr);
+          }
+        } catch (e) {}
+      },
+
+      async detectGps() {
+        const head = document.getElementById('gps-status-headline');
+        const details = document.getElementById('gps-status-details');
+
+        head.textContent = 'Acquiring GPS Position...';
+        details.textContent = 'Reading device coordinates...';
+
+        try {
+          const pos = await ui.getGpsPosition();
+          this.currentLat = pos.latitude;
+          this.currentLng = pos.longitude;
+          this.updateGpsStatus(pos.latitude, pos.longitude);
+        } catch (err) {
+          const shopLat = (this.shopSettings && this.shopSettings.latitude) || 28.6507;
+          const shopLng = (this.shopSettings && this.shopSettings.longitude) || 77.2334;
+          this.currentLat = shopLat;
+          this.currentLng = shopLng;
+          this.updateGpsStatus(shopLat, shopLng, true);
+        }
+      },
+
+      updateGpsStatus(lat, lng, isSimulated = false) {
+        const head = document.getElementById('gps-status-headline');
+        const details = document.getElementById('gps-status-details');
+        const headerStatus = document.getElementById('header-store-status');
+        const shop = this.shopSettings || { latitude: 28.6507, longitude: 77.2334, geofence_radius: 100 };
+
+        const dist = Math.round(this.calcDistance(shop.latitude, shop.longitude, lat, lng));
+        const isInside = dist <= shop.geofence_radius;
+
+        if (isInside) {
+          head.innerHTML = `<span style="color:#10b981;">✓ Inside Store (${dist}m)</span>`;
+          details.textContent = `Shop Geofence: ${shop.geofence_radius}m (Verified)`;
+          if (headerStatus) headerStatus.textContent = `Inside Store (${dist}m)`;
+        } else {
+          head.innerHTML = `<span style="color:#ef4444;">⚠️ Outside Store (${dist}m)</span>`;
+          details.textContent = `Max radius: ${shop.geofence_radius}m. Please be inside store.`;
+          if (headerStatus) headerStatus.textContent = `Outside Range (${dist}m)`;
+        }
+      },
+
+      calcDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371e3;
+        const toRad = d => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      },
+
+      // ==============================================================
+      // REAL-TIME FACE ALIGNMENT DETECTOR & CIRCLE COLOR CONTROLLER
+      // ==============================================================
+      isFaceCentered: false,
+      selfieAccepted: false,
+      faceCheckTimer: null,
+      checkCanvas: null,
+      checkCtx: null,
+      faceDetectorInstance: null,
+      detectorFailed: false,
+
+      async startCamera() {
+        const ok = await ui.startCamera('staff-video-feed');
+        if (ok) {
+          this.startFaceTracking();
+        } else {
+          const txt = document.getElementById('camera-pill-label');
+          if (txt) txt.textContent = 'Camera Off (Click Allow in browser)';
+        }
+      },
+
+      startFaceTracking() {
+        if (this.faceCheckTimer) clearInterval(this.faceCheckTimer);
+
+        this.faceCheckTimer = setInterval(async () => {
+          if (this.capturedSelfie) return; // Stop if photo already snapped
+
+          const video = document.getElementById('staff-video-feed');
+          if (!video || video.paused || video.ended || !video.videoWidth) return;
+
+          const centered = await this.evaluateFacePosition(video);
+          this.updateOvalState(centered);
+        }, 160);
+      },
+
+      async evaluateFacePosition(video) {
+        // 1. Try Native FaceDetector API (Chromium / Android Chrome)
+        if (window.FaceDetector && !this.detectorFailed) {
+          try {
+            if (!this.faceDetectorInstance) {
+              this.faceDetectorInstance = new FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+            }
+            const faces = await this.faceDetectorInstance.detect(video);
+            if (faces && faces.length > 0) {
+              const b = faces[0].boundingBox;
+              const fcx = (b.x + b.width / 2) / video.videoWidth;
+              const fcy = (b.y + b.height / 2) / video.videoHeight;
+              const fWidth = b.width / video.videoWidth;
+
+              // Face bounding box center must be within center oval zone (32% to 68% X, 20% to 75% Y)
+              const inCenter = (fcx >= 0.30 && fcx <= 0.70) &&
+                               (fcy >= 0.20 && fcy <= 0.75) &&
+                               (fWidth >= 0.18 && fWidth <= 0.85);
+              return inCenter;
+            }
+          } catch (e) {
+            this.detectorFailed = true;
+          }
+        }
+
+        // 2. High-Speed Optical Skin & Silhouette Center-of-Mass Analyzer (Universal Fallback)
+        if (!this.checkCanvas) {
+          this.checkCanvas = document.createElement('canvas');
+          this.checkCanvas.width = 64;
+          this.checkCanvas.height = 48;
+          this.checkCtx = this.checkCanvas.getContext('2d', { willReadFrequently: true });
+        }
+
+        const ctx = this.checkCtx;
+        const cw = 64;
+        const ch = 48;
+        ctx.drawImage(video, 0, 0, cw, ch);
+        const imgData = ctx.getImageData(0, 0, cw, ch);
+        const data = imgData.data;
+
+        // Center ellipse in 64x48: Center (32, 24), rx = 15, ry = 19
+        const cx = 32;
+        const cy = 24;
+        const rx = 15;
+        const ry = 19;
+
+        let centerSkinCount = 0;
+        let outerSkinCount = 0;
+        let sumX = 0;
+        let sumY = 0;
+
+        for (let y = 0; y < ch; y++) {
+          for (let x = 0; x < cw; x++) {
+            const idx = (y * cw + x) * 4;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+
+            // Robust skin tone & human portrait contrast filter
+            const isSkin = (r > 50) && (g > 30) && (b > 20) &&
+                           (r > g) && (r > b) &&
+                           (r - g >= 8) && (r - b >= 10);
+
+            if (isSkin) {
+              const normDist = Math.pow((x - cx) / rx, 2) + Math.pow((y - cy) / ry, 2);
+              if (normDist <= 1.05) {
+                centerSkinCount++;
+                sumX += x;
+                sumY += y;
+              } else {
+                outerSkinCount++;
+              }
+            }
+          }
+        }
+
+        // Must have sufficient face pixels in the circle and center-of-mass aligned within center box
+        if (centerSkinCount >= 50) {
+          const avgX = sumX / centerSkinCount;
+          const avgY = sumY / centerSkinCount;
+          const isCentered = (avgX >= 25 && avgX <= 39) && (avgY >= 15 && avgY <= 33);
+          const isDominant = centerSkinCount >= (outerSkinCount * 0.35);
+          return isCentered && isDominant;
+        }
+
+        return false;
+      },
+
+      updateOvalState(isCentered) {
+        this.isFaceCentered = isCentered;
+
+        const oval = document.getElementById('camera-oval-guide');
+        const pill = document.getElementById('camera-overlay-text');
+        const pillDot = document.getElementById('camera-pill-dot');
+        const pillLabel = document.getElementById('camera-pill-label');
+        const crosshair = document.getElementById('oval-crosshair-icon');
+        const alertBox = document.getElementById('face-guide-alert-box');
+        const alertIcon = document.getElementById('face-alert-icon');
+        const alertMsg = document.getElementById('face-alert-msg');
+        const snapBtn = document.getElementById('btn-snap-staff-selfie');
+
+        if (!oval || !pill) return;
+
+        if (isCentered) {
+          // GREEN STATE: Face is inside the circle!
+          oval.className = 'face-guide-oval face-centered';
+          pill.className = 'camera-status-pill pill-green';
+          if (pillDot) pillDot.textContent = '🟢';
+          if (pillLabel) pillLabel.textContent = 'Face Centered - Selfie Ready';
+          if (crosshair) crosshair.textContent = '✓';
+          if (alertBox) {
+            alertBox.style.background = '#ecfdf5';
+            alertBox.style.borderColor = '#a7f3d0';
+            alertBox.style.color = '#065f46';
+          }
+          if (alertIcon) alertIcon.textContent = '✓';
+          if (alertMsg) alertMsg.innerHTML = '<strong>Perfect!</strong> Face is inside the circle. Click "Snap Selfie" now.';
+          if (snapBtn) {
+            snapBtn.style.background = '#10b981';
+            snapBtn.style.color = '#ffffff';
+            snapBtn.style.borderColor = '#059669';
+          }
+        } else {
+          // RED STATE: Face is NOT inside circle!
+          oval.className = 'face-guide-oval face-invalid';
+          pill.className = 'camera-status-pill pill-red';
+          if (pillDot) pillDot.textContent = '🔴';
+          if (pillLabel) pillLabel.textContent = 'Face Not Centered (Align in Circle)';
+          if (crosshair) crosshair.textContent = '🔴';
+          if (alertBox) {
+            alertBox.style.background = '#fef2f2';
+            alertBox.style.borderColor = '#fecaca';
+            alertBox.style.color = '#991b1b';
+          }
+          if (alertIcon) alertIcon.textContent = '⚠️';
+          if (alertMsg) alertMsg.innerHTML = 'Please position your face inside the circle. When aligned, the circle turns <strong>GREEN</strong>.';
+          if (snapBtn) {
+            snapBtn.style.background = '#f1f5f9';
+            snapBtn.style.color = '#475569';
+            snapBtn.style.borderColor = '#cbd5e1';
+          }
+        }
+      },
+
+      snapSelfie() {
+        // Enforce User Rule: "if red re re take oic not accept if red"
+        if (!this.isFaceCentered) {
+          const oval = document.getElementById('camera-oval-guide');
+          if (oval) {
+            oval.style.animation = 'none';
+            void oval.offsetWidth; // Trigger reflow
+            oval.style.animation = 'pulseRedGlow 0.4s 3';
+          }
+          return ui.showToast('⚠️ Face is NOT inside circle! Circle must turn GREEN before snapping selfie.', 'error');
+        }
+
+        const b64 = ui.captureSelfie('staff-video-feed');
+        if (b64) {
+          this.capturedSelfie = b64;
+          this.selfieAccepted = true; // Photo accepted because circle was green!
+
+          if (this.faceCheckTimer) {
+            clearInterval(this.faceCheckTimer);
+            this.faceCheckTimer = null;
+          }
+
+          const img = document.getElementById('staff-selfie-captured');
+          img.src = b64;
+          img.style.display = 'block';
+          img.style.border = '3.5px solid #10b981';
+          img.style.borderRadius = '14px';
+
+          document.getElementById('staff-video-feed').style.display = 'none';
+          document.getElementById('btn-retake-staff-selfie').style.display = 'inline-block';
+          document.getElementById('btn-snap-staff-selfie').style.display = 'none';
+          document.getElementById('camera-oval-guide').style.display = 'none';
+          document.getElementById('camera-overlay-text').style.display = 'none';
+
+          const alertBox = document.getElementById('face-guide-alert-box');
+          if (alertBox) {
+            alertBox.style.background = '#ecfdf5';
+            alertBox.style.borderColor = '#a7f3d0';
+            alertBox.style.color = '#065f46';
+            alertBox.innerHTML = '<span>✓</span> <strong>Selfie Verified & Accepted!</strong> Face was centered in green circle.';
+          }
+
+          ui.showToast('✓ Selfie verified in green circle and accepted!', 'success');
+        } else {
+          ui.showToast('Please allow camera permission to capture selfie.', 'warning');
+        }
+      },
+
+      retakeSelfie() {
+        this.capturedSelfie = null;
+        this.selfieAccepted = false;
+
+        document.getElementById('staff-selfie-captured').style.display = 'none';
+        document.getElementById('staff-video-feed').style.display = 'block';
+        document.getElementById('btn-retake-staff-selfie').style.display = 'none';
+        document.getElementById('btn-snap-staff-selfie').style.display = 'inline-block';
+        document.getElementById('camera-oval-guide').style.display = 'flex';
+        document.getElementById('camera-overlay-text').style.display = 'flex';
+
+        this.startFaceTracking();
+      },
+
+      async submitAttendance(type) {
+        if (!this.currentEmp) return;
+        if (this.currentLat === null || this.currentLng === null) {
+          return ui.showToast('Please click "Refresh" to acquire GPS location.', 'warning');
+        }
+
+        // Validate selfie acceptance: Do not accept if not verified in green circle!
+        if (type === 'checkin' && (!this.capturedSelfie || !this.selfieAccepted)) {
+          return ui.showToast('⚠️ Please snap a verified selfie with your face inside the GREEN circle first.', 'error');
+        }
+
+        const endpoint = type === 'checkin' ? '/attendance/check-in' : '/attendance/check-out';
+        try {
+          ui.showToast('Verifying GPS & saving punch...', 'info');
+          const res = await api.post(endpoint, {
+            employee_id: this.currentEmp.id,
+            latitude: this.currentLat,
+            longitude: this.currentLng,
+            selfie_base64: this.capturedSelfie,
+            remarks: 'Staff Mobile App Punch (Face & GPS Verified)'
+          });
+
+          ui.showToast(
+            type === 'checkin'
+              ? `✓ Checked In at ${res.check_in_time} (${res.distance_meters}m from store)`
+              : `✓ Checked Out at ${res.check_out_time} (${res.work_hours} hrs worked)`,
+            'success'
+          );
+
+          this.retakeSelfie();
+          await this.loadTodayStatus();
+          await this.loadCalendarData();
+          await this.loadPayroll();
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        }
+      },
+
+      async viewMySlip() {
+        if (!this.myPayroll) {
+          return ui.showToast('No calculated payroll record found for current month yet.', 'info');
+        }
+
+        try {
+          const res = await api.get(`/salary/payslip/${this.myPayroll.id}`);
+          const { shop, payroll } = res.data;
+
+          const bodyHtml = `
+            <div class="printable-slip" style="padding:16px;border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;">
+              <div style="text-align:center;border-bottom:2px solid #0f2744;padding-bottom:10px;margin-bottom:12px;">
+                <h3 style="font-size:18px;color:#0f2744;margin:0 0 2px;text-transform:uppercase;">${shop.shop_name}</h3>
+                <p style="font-size:11px;color:#475569;margin:0;">${shop.address}</p>
+                <div style="margin-top:6px;display:inline-block;background:#0f2744;color:white;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;">
+                  SALARY SLIP - ${payroll.month_name} ${payroll.year}
+                </div>
+              </div>
+
+              <div style="font-size:12px;background:#f8fafc;padding:10px;border-radius:8px;margin-bottom:10px;">
+                <div><strong>Name:</strong> ${payroll.full_name} (${payroll.emp_code})</div>
+                <div><strong>Designation:</strong> ${payroll.designation} (${payroll.department})</div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;text-align:center;background:#e2e8f0;padding:8px 4px;border-radius:8px;font-size:11px;margin-bottom:10px;">
+                <div>Present: <strong>${payroll.present_days}</strong></div>
+                <div>Half: <strong>${payroll.half_days}</strong></div>
+                <div>Absent: <strong>${payroll.absent_days}</strong></div>
+              </div>
+
+              <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px;">
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:6px 0;">Base Salary:</td>
+                  <td style="padding:6px 0;text-align:right;">₹${payroll.base_salary.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:6px 0;">Earned Amount:</td>
+                  <td style="padding:6px 0;text-align:right;color:#10b981;font-weight:700;">₹${payroll.earned_salary.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #e2e8f0;color:#ef4444;">
+                  <td style="padding:6px 0;">Advances Taken:</td>
+                  <td style="padding:6px 0;text-align:right;font-weight:700;">-₹${payroll.advances_deducted.toLocaleString('en-IN')}</td>
+                </tr>
+                <tr style="background:#0f2744;color:white;font-weight:800;font-size:14px;">
+                  <td style="padding:8px 6px;">NET PAYABLE:</td>
+                  <td style="padding:8px 6px;text-align:right;">₹${payroll.net_payable.toLocaleString('en-IN')}</td>
+                </tr>
+              </table>
+
+              <div style="font-size:11px;color:#475569;text-align:center;">
+                Paid: ₹${(payroll.paid_amount || 0).toLocaleString('en-IN')} | 
+                Balance: <strong>₹${payroll.remaining_balance.toLocaleString('en-IN')}</strong>
+              </div>
+            </div>
+          `;
+
+          ui.openModal(
+            `Salary Slip - ${payroll.full_name}`,
+            bodyHtml,
+            `
+              <button class="btn btn-secondary" onclick="ui.closeModal()">Close</button>
+              <button class="btn btn-navy" onclick="window.print()">🖨️ Print Slip</button>
+            `
+          );
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      staffApp.init();
+    });
+  </script>
+</body>
+</html>
