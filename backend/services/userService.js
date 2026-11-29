@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const db = require('../database/db');
+const supabaseService = require('./supabaseService');
 
 class UserService {
   getAllUsers() {
@@ -74,7 +75,22 @@ class UserService {
       employee_id ? parseInt(employee_id, 10) : null
     ]);
 
-    return this.getUserById(result.lastInsertRowid);
+    const createdUser = this.getUserById(result.lastInsertRowid);
+
+    // Cloud-First: Live sync user to Supabase Cloud
+    supabaseService.upsert('users', {
+      id: createdUser.id,
+      username: cleanUsername,
+      password_hash: passwordHash,
+      full_name: empName,
+      email: email || null,
+      phone: phone || null,
+      role: role || 'staff',
+      employee_id: employee_id ? parseInt(employee_id, 10) : null,
+      is_active: 1
+    }).catch(() => {});
+
+    return createdUser;
   }
 
   // Admin directly resets/updates user password
@@ -90,6 +106,17 @@ class UserService {
     db.execute(`
       UPDATE users SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?
     `, [newHash, userId]);
+
+    // Cloud-First: Live update password in Supabase Cloud
+    supabaseService.upsert('users', {
+      id: userId,
+      username: user.username,
+      password_hash: newHash,
+      full_name: user.full_name,
+      role: user.role,
+      employee_id: user.employee_id,
+      is_active: user.is_active
+    }).catch(() => {});
 
     return {
       success: true,

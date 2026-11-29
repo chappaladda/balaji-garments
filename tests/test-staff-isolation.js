@@ -3,9 +3,17 @@ const config = require('../backend/config');
 const db = require('../backend/database/db');
 const auth = require('../backend/services/authService');
 const employeeService = require('../backend/services/employeeService');
+const app = require('../server');
+
+const TEST_PORT = 4098;
 
 async function testIsolation() {
   console.log('--- STARTING COMPREHENSIVE STAFF DATA ISOLATION TESTS ---');
+
+  // Start internal test server
+  const server = await new Promise(resolve => {
+    const s = app.listen(TEST_PORT, () => resolve(s));
+  });
 
   // Clean any previous test leftovers
   db.execute("DELETE FROM users WHERE employee_id IN (SELECT id FROM employees WHERE phone LIKE '9999%')");
@@ -58,7 +66,7 @@ async function testIsolation() {
 
   // Helper fetch
   const get = async (path, token) => {
-    const res = await fetch(`http://localhost:${config.PORT}/api${path}`, {
+    const res = await fetch(`http://localhost:${TEST_PORT}/api${path}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const data = await res.json().catch(() => ({}));
@@ -109,6 +117,7 @@ async function testIsolation() {
   // Cleanup test users and employees
   db.execute('DELETE FROM users WHERE employee_id IN (?, ?)', [emp1.id, emp2.id]);
   db.execute('DELETE FROM employees WHERE id IN (?, ?)', [emp1.id, emp2.id]);
+  server.close();
   console.log('✓ Teardown: Test records cleaned up successfully.');
 
   console.log('\n========================================================');

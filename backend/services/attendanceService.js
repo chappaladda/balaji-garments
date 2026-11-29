@@ -1,5 +1,6 @@
 const db = require('../database/db');
 const { saveBase64Image } = require('../middleware/upload');
+const supabaseService = require('./supabaseService');
 
 // Haversine formula to calculate distance in meters
 function calculateDistanceInMeters(lat1, lon1, lat2, lon2) {
@@ -104,6 +105,19 @@ class AttendanceService {
       `, [employee_id, today, currentTime, latitude, longitude, distanceMeters, selfiePath, status, remarks || 'GPS Verified Check-in']);
     }
 
+    // Cloud-First: Live sync attendance check-in to Supabase Cloud
+    supabaseService.upsert('attendance', {
+      employee_id,
+      date: today,
+      check_in_time: currentTime,
+      check_in_lat: latitude,
+      check_in_lng: longitude,
+      check_in_distance: distanceMeters,
+      check_in_selfie: selfiePath,
+      status: status,
+      remarks: remarks || 'GPS Verified Check-in'
+    }).catch(() => {});
+
     return {
       success: true,
       employee_name: employee.full_name,
@@ -176,6 +190,21 @@ class AttendanceService {
         updated_at = CURRENT_TIMESTAMP
       WHERE id = ?
     `, [currentTime, latitude, longitude, distanceMeters, selfiePath, workHours, finalStatus, remarks, attendance.id]);
+
+    // Cloud-First: Live sync attendance check-out to Supabase Cloud
+    supabaseService.upsert('attendance', {
+      id: attendance.id,
+      employee_id,
+      date: today,
+      check_in_time: attendance.check_in_time,
+      check_out_time: currentTime,
+      check_out_lat: latitude,
+      check_out_lng: longitude,
+      check_out_distance: distanceMeters,
+      check_out_selfie: selfiePath,
+      work_hours: workHours,
+      status: finalStatus
+    }).catch(() => {});
 
     return {
       success: true,

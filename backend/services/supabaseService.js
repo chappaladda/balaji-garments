@@ -137,6 +137,39 @@ class SupabaseService {
       return { success: false, error: err.message };
     }
   }
+
+  // 5. Cloud-First: Live Upsert single row to Supabase
+  async upsert(tableName, row) {
+    if (!this.url || !this.key || !row) return null;
+    try {
+      const res = await fetch(`${this.url}/rest/v1/${tableName}`, {
+        method: 'POST',
+        headers: {
+          ...this.headers,
+          'Prefer': 'resolution=merge-duplicates,return=representation'
+        },
+        body: JSON.stringify(row)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return Array.isArray(data) ? data[0] : data;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // 6. Cloud-First: Live Delete from Supabase
+  async delete(tableName, filterQuery) {
+    if (!this.url || !this.key || !filterQuery) return null;
+    try {
+      await fetch(`${this.url}/rest/v1/${tableName}?${filterQuery}`, {
+        method: 'DELETE',
+        headers: this.headers
+      });
+    } catch (_) {}
+  }
 }
 
 module.exports = new SupabaseService();

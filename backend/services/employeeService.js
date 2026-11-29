@@ -1,4 +1,5 @@
 const db = require('../database/db');
+const supabaseService = require('./supabaseService');
 
 class EmployeeService {
   getAll({ search, department, status, salary_type }) {
@@ -132,14 +133,48 @@ class EmployeeService {
         const bcrypt = require('bcryptjs');
         const salt = bcrypt.genSaltSync(10);
         const hash = bcrypt.hashSync(loginPassword, salt);
-        db.execute(`
+        const userRes = db.execute(`
           INSERT INTO users (username, password_hash, full_name, email, phone, role, employee_id, is_active)
           VALUES (?, ?, ?, ?, ?, 'staff', ?, 1)
         `, [loginUser, hash, data.full_name, data.email || null, data.phone, newEmpId]);
+
+        // Cloud sync login user
+        supabaseService.upsert('users', {
+          id: userRes.lastInsertRowid,
+          username: loginUser,
+          password_hash: hash,
+          full_name: data.full_name,
+          email: data.email || null,
+          phone: data.phone,
+          role: 'staff',
+          employee_id: newEmpId,
+          is_active: 1
+        }).catch(() => {});
       }
     }
 
-    return this.getById(newEmpId);
+    const createdEmp = this.getById(newEmpId);
+
+    // Cloud-First: Live sync employee to Supabase Cloud
+    supabaseService.upsert('employees', {
+      id: createdEmp.id,
+      emp_code: createdEmp.emp_code,
+      full_name: createdEmp.full_name,
+      phone: createdEmp.phone,
+      email: createdEmp.email,
+      address: createdEmp.address,
+      designation: createdEmp.designation,
+      department: createdEmp.department,
+      joining_date: createdEmp.joining_date,
+      salary_type: createdEmp.salary_type,
+      basic_salary: createdEmp.basic_salary,
+      daily_rate: createdEmp.daily_rate,
+      shift_start: createdEmp.shift_start,
+      shift_end: createdEmp.shift_end,
+      status: createdEmp.status
+    }).catch(() => {});
+
+    return createdEmp;
   }
 
   update(id, data) {
@@ -200,19 +235,42 @@ class EmployeeService {
       ]);
     }
 
-    return this.getById(id);
+    const updatedEmp = this.getById(id);
+
+    // Cloud-First: Live sync employee update to Supabase Cloud
+    supabaseService.upsert('employees', {
+      id: updatedEmp.id,
+      emp_code: updatedEmp.emp_code,
+      full_name: updatedEmp.full_name,
+      phone: updatedEmp.phone,
+      email: updatedEmp.email,
+      address: updatedEmp.address,
+      designation: updatedEmp.designation,
+      department: updatedEmp.department,
+      joining_date: updatedEmp.joining_date,
+      salary_type: updatedEmp.salary_type,
+      basic_salary: updatedEmp.basic_salary,
+      daily_rate: updatedEmp.daily_rate,
+      shift_start: updatedEmp.shift_start,
+      shift_end: updatedEmp.shift_end,
+      status: updatedEmp.status
+    }).catch(() => {});
+
+    return updatedEmp;
   }
 
   toggleStatus(id) {
     const emp = this.getById(id);
     const newStatus = emp.status === 'active' ? 'inactive' : 'active';
     db.execute('UPDATE employees SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [newStatus, id]);
+    supabaseService.upsert('employees', { id: emp.id, status: newStatus }).catch(() => {});
     return { ...emp, status: newStatus };
   }
 
   delete(id) {
     this.getById(id);
     db.execute('DELETE FROM employees WHERE id = ?', [id]);
+    supabaseService.delete('employees', `id=eq.${id}`).catch(() => {});
     return { success: true, message: 'Employee deleted successfully.' };
   }
 }

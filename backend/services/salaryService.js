@@ -1,4 +1,5 @@
 const db = require('../database/db');
+const supabaseService = require('./supabaseService');
 
 class SalaryService {
   getDaysInMonth(year, month) {
@@ -176,6 +177,15 @@ class SalaryService {
       WHERE id = ?
     `, [newPaidTotal, newStatus, payment_date || new Date().toISOString().split('T')[0], payment_mode || 'Cash', payroll_id]);
 
+    // Cloud-First: Live sync payroll update to Supabase Cloud
+    supabaseService.upsert('payrolls', {
+      id: payroll_id,
+      paid_amount: newPaidTotal,
+      status: newStatus,
+      payment_date: payment_date || new Date().toISOString().split('T')[0],
+      payment_mode: payment_mode || 'Cash'
+    }).catch(() => {});
+
     // Mark advances as deducted if fully settled
     if (newStatus === 'paid') {
       db.execute(`
@@ -198,10 +208,23 @@ class SalaryService {
     const employee = db.queryOne('SELECT * FROM employees WHERE id = ?', [employee_id]);
     if (!employee) throw new Error('Employee not found.');
 
+    const advDate = advance_date || new Date().toISOString().split('T')[0];
+    const advReason = reason || 'Salary Advance';
+
     const result = db.execute(`
       INSERT INTO salary_advances (employee_id, amount, advance_date, reason, status)
       VALUES (?, ?, ?, ?, 'pending')
-    `, [employee_id, parseFloat(amount), advance_date || new Date().toISOString().split('T')[0], reason || 'Salary Advance']);
+    `, [employee_id, parseFloat(amount), advDate, advReason]);
+
+    // Cloud-First: Live sync advance to Supabase Cloud
+    supabaseService.upsert('salary_advances', {
+      id: result.lastInsertRowid,
+      employee_id,
+      amount: parseFloat(amount),
+      advance_date: advDate,
+      reason: advReason,
+      status: 'pending'
+    }).catch(() => {});
 
     return {
       id: result.lastInsertRowid,
