@@ -4,6 +4,24 @@
 -- Run this in Supabase Dashboard > SQL Editor to initialize all tables
 -- ======================================================================
 
+-- Enable pgcrypto for secure bcrypt password hashing
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 0. Users & Admin Authentication
+CREATE TABLE IF NOT EXISTS public.users (
+    id SERIAL PRIMARY KEY,
+    username TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    full_name TEXT NOT NULL,
+    email TEXT,
+    phone TEXT,
+    role TEXT NOT NULL CHECK (role IN ('owner', 'manager', 'staff')) DEFAULT 'staff',
+    employee_id INTEGER,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- 1. Shop Configuration & GPS Geofence
 CREATE TABLE IF NOT EXISTS public.shop_settings (
     id SERIAL PRIMARY KEY,
@@ -106,6 +124,7 @@ CREATE TABLE IF NOT EXISTS public.payrolls (
 );
 
 -- 6. Enable Row Level Security (RLS) for Supabase Security Best Practices
+ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.shop_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.employees ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.attendance ENABLE ROW LEVEL SECURITY;
@@ -113,8 +132,14 @@ ALTER TABLE public.salary_advances ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payrolls ENABLE ROW LEVEL SECURITY;
 
 -- Allow read access for authenticated API service
+CREATE POLICY "Allow authenticated read on users" ON public.users FOR SELECT USING (true);
 CREATE POLICY "Allow public read access for store" ON public.shop_settings FOR SELECT USING (true);
 CREATE POLICY "Allow authenticated read on employees" ON public.employees FOR SELECT USING (true);
 CREATE POLICY "Allow authenticated read on attendance" ON public.attendance FOR SELECT USING (true);
 CREATE POLICY "Allow authenticated read on salary_advances" ON public.salary_advances FOR SELECT USING (true);
 CREATE POLICY "Allow authenticated read on payrolls" ON public.payrolls FOR SELECT USING (true);
+
+-- 7. Seed Default Admin User if not exists (Uses bcrypt encryption via pgcrypto)
+INSERT INTO public.users (username, password_hash, full_name, role)
+VALUES ('admin', crypt('admin123', gen_salt('bf')), 'Kanhaiya Sharma (Owner)', 'owner')
+ON CONFLICT (username) DO NOTHING;
