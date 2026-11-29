@@ -59,9 +59,9 @@ class AuthService {
               // Sync/cache into local SQLite
               try {
                 db.execute(`
-                  INSERT OR REPLACE INTO users (id, username, password_hash, full_name, email, phone, role, is_active)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                `, [cloudUser.id, cloudUser.username, cloudUser.password_hash, cloudUser.full_name, cloudUser.email || null, cloudUser.phone || null, cloudUser.role, cloudUser.is_active]);
+                  INSERT OR REPLACE INTO users (id, username, password_hash, full_name, email, phone, role, employee_id, is_active)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                `, [cloudUser.id, cloudUser.username, cloudUser.password_hash, cloudUser.full_name, cloudUser.email || null, cloudUser.phone || null, cloudUser.role, cloudUser.employee_id || null, cloudUser.is_active]);
               } catch (_) {}
             }
           }

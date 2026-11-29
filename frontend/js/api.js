@@ -31,8 +31,17 @@ const api = {
 
   async request(endpoint, options = {}) {
     let baseUrl = '/api';
-    if (window.location.protocol === 'file:' || !window.location.port) {
-      baseUrl = 'http://localhost:4000/api';
+    if (typeof window !== 'undefined' && window.location) {
+      if (window.location.protocol === 'file:') {
+        baseUrl = 'http://localhost:4000/api';
+      } else if (
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+        window.location.port &&
+        window.location.port !== '4000'
+      ) {
+        // Dev server on alternate port (e.g. Live Server on 5500) connecting to backend
+        baseUrl = `http://${window.location.hostname}:4000/api`;
+      }
     }
     const url = endpoint.startsWith('http') ? endpoint : `${baseUrl}${endpoint}`;
     const headers = {

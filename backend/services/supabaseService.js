@@ -24,34 +24,73 @@ class SupabaseService {
 
     const startTime = Date.now();
     try {
-      // Ping GoTrue auth health endpoint
+      // Primary: Ping GoTrue auth health endpoint with 5s timeout
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 5000);
+
       const authRes = await fetch(`${this.url}/auth/v1/health`, {
-        headers: { 'apikey': this.key }
+        headers: { 'apikey': this.key },
+        signal: controller.signal
       });
+      clearTimeout(tid);
       const latencyMs = Date.now() - startTime;
 
-      if (!authRes.ok) {
+      if (authRes.ok) {
+        const authData = await authRes.json().catch(() => ({}));
         return {
-          connected: false,
-          status: authRes.status,
-          error: `HTTP ${authRes.status}: ${authRes.statusText}`,
-          latencyMs
+          connected: true,
+          projectUrl: this.url,
+          projectRef: this.url.replace('https://', '').split('.')[0],
+          service: authData.name || 'GoTrue / Supabase',
+          latencyMs,
+          timestamp: new Date().toISOString()
+        };
+      }
+      
+      // Secondary fallback: Ping REST API directly
+      const restRes = await fetch(`${this.url}/rest/v1/users?limit=1`, {
+        headers: this.headers,
+        signal: AbortSignal.timeout(4000)
+      });
+      if (restRes.ok) {
+        return {
+          connected: true,
+          projectUrl: this.url,
+          projectRef: this.url.replace('https://', '').split('.')[0],
+          service: 'Supabase REST API',
+          latencyMs: Date.now() - startTime,
+          timestamp: new Date().toISOString()
         };
       }
 
-      const authData = await authRes.json();
-      return {
-        connected: true,
-        projectUrl: this.url,
-        projectRef: this.url.replace('https://', '').split('.')[0],
-        service: authData.name || 'GoTrue / Supabase',
-        latencyMs,
-        timestamp: new Date().toISOString()
-      };
-    } catch (err) {
       return {
         connected: false,
-        error: err.message,
+        status: authRes.status,
+        error: `HTTP ${authRes.status}: ${authRes.statusText}`,
+        latencyMs
+      };
+    } catch (err) {
+      // Try secondary REST ping before declaring offline
+      try {
+        const restRes = await fetch(`${this.url}/rest/v1/users?limit=1`, {
+          headers: this.headers,
+          signal: AbortSignal.timeout(4000)
+        });
+        if (restRes.ok) {
+          return {
+            connected: true,
+            projectUrl: this.url,
+            projectRef: this.url.replace('https://', '').split('.')[0],
+            service: 'Supabase REST API',
+            latencyMs: Date.now() - startTime,
+            timestamp: new Date().toISOString()
+          };
+        }
+      } catch (_) {}
+
+      return {
+        connected: false,
+        error: err.name === 'AbortError' ? 'Connection timed out (5s)' : err.message,
         timestamp: new Date().toISOString()
       };
     }
@@ -65,13 +104,14 @@ class SupabaseService {
     ];
 
     const results = {};
-    for (const table of candidateTables) {
+    await Promise.all(candidateTables.map(async (table) => {
       try {
         const res = await fetch(`${this.url}/rest/v1/${table}?limit=1`, {
-          headers: this.headers
+          headers: this.headers,
+          signal: AbortSignal.timeout(4000)
         });
         if (res.ok) {
-          const sample = await res.json();
+          const sample = await res.json().catch(() => []);
           results[table] = {
             exists: true,
             sampleRecordCount: Array.isArray(sample) ? sample.length : 0
@@ -85,7 +125,7 @@ class SupabaseService {
       } catch (e) {
         results[table] = { exists: false, error: e.message };
       }
-    }
+    }));
     return results;
   }
 
