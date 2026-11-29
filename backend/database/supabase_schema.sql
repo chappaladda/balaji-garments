@@ -131,13 +131,13 @@ ALTER TABLE public.attendance ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.salary_advances ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payrolls ENABLE ROW LEVEL SECURITY;
 
--- Allow read access for authenticated API service
-CREATE POLICY "Allow authenticated read on users" ON public.users FOR SELECT USING (true);
-CREATE POLICY "Allow public read access for store" ON public.shop_settings FOR SELECT USING (true);
-CREATE POLICY "Allow authenticated read on employees" ON public.employees FOR SELECT USING (true);
-CREATE POLICY "Allow authenticated read on attendance" ON public.attendance FOR SELECT USING (true);
-CREATE POLICY "Allow authenticated read on salary_advances" ON public.salary_advances FOR SELECT USING (true);
-CREATE POLICY "Allow authenticated read on payrolls" ON public.payrolls FOR SELECT USING (true);
+-- Allow full read/write access for authenticated API service
+CREATE POLICY "Enable all for users" ON public.users FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Enable all for shop_settings" ON public.shop_settings FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Enable all for employees" ON public.employees FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Enable all for attendance" ON public.attendance FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Enable all for salary_advances" ON public.salary_advances FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Enable all for payrolls" ON public.payrolls FOR ALL USING (true) WITH CHECK (true);
 
 -- 7. Seed Default Admin User if not exists (Uses bcrypt encryption via pgcrypto)
 INSERT INTO public.users (username, password_hash, full_name, role)
