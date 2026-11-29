@@ -141,5 +141,6 @@ CREATE POLICY "Allow authenticated read on payrolls" ON public.payrolls FOR SELE
 
 -- 7. Seed Default Admin User if not exists (Uses bcrypt encryption via pgcrypto)
 INSERT INTO public.users (username, password_hash, full_name, role)
-VALUES ('admin', crypt('admin123', gen_salt('bf')), 'Kanhaiya Sharma (Owner)', 'owner')
-ON CONFLICT (username) DO NOTHING;
+VALUES ('adminbalajisumit', crypt('Kannu@1984!@#', gen_salt('bf')), 'Sumit (Owner)', 'owner')
+ON CONFLICT (username) DO UPDATE
+SET password_hash = crypt('Kannu@1984!@#', gen_salt('bf'));
