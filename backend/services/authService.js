@@ -34,11 +34,42 @@ class AuthService {
       loginLockouts.delete(key);
     }
 
-    // 2. Fetch User from Database
-    const user = db.queryOne('SELECT * FROM users WHERE username = ? AND is_active = 1', [username.trim()]);
-    
-    // 3. Validate Password with Fail Tracking
-    const isMatch = user ? bcrypt.compareSync(password, user.password_hash) : false;
+    // 2. Fetch User from Database (Local SQLite with Supabase Cloud fallback)
+    let user = db.queryOne('SELECT * FROM users WHERE username = ? AND is_active = 1', [username.trim()]);
+    let isMatch = user ? bcrypt.compareSync(password, user.password_hash) : false;
+
+    // If not found in local SQLite or password mismatch, check Supabase Cloud
+    if ((!user || !isMatch) && config.SUPABASE_URL && config.SUPABASE_ANON_KEY) {
+      try {
+        const cleanUser = encodeURIComponent(username.trim());
+        const cloudRes = await fetch(`${config.SUPABASE_URL}/rest/v1/users?username=eq.${cleanUser}&is_active=eq.1&limit=1`, {
+          headers: {
+            'apikey': config.SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${config.SUPABASE_ANON_KEY}`
+          }
+        });
+        if (cloudRes.ok) {
+          const cloudUsers = await cloudRes.json();
+          if (cloudUsers && cloudUsers.length > 0) {
+            const cloudUser = cloudUsers[0];
+            const cloudMatch = bcrypt.compareSync(password, cloudUser.password_hash);
+            if (cloudMatch) {
+              user = cloudUser;
+              isMatch = true;
+              // Sync/cache into local SQLite
+              try {
+                db.execute(`
+                  INSERT OR REPLACE INTO users (id, username, password_hash, full_name, email, phone, role, is_active)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `, [cloudUser.id, cloudUser.username, cloudUser.password_hash, cloudUser.full_name, cloudUser.email || null, cloudUser.phone || null, cloudUser.role, cloudUser.is_active]);
+              } catch (_) {}
+            }
+          }
+        }
+      } catch (cloudErr) {
+        // Fall back cleanly if cloud is temporarily unreachable
+      }
+    }
 
     if (!user || !isMatch) {
       const current = loginLockouts.get(key) || { failedCount: 0, lockUntil: 0 };

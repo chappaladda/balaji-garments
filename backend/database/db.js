@@ -28,6 +28,25 @@ function initSchema(db) {
     const schemaSql = fs.readFileSync(schemaPath, 'utf8');
     db.exec(schemaSql);
   }
+
+  // Ensure initial admin accounts exist in database
+  try {
+    const userStmt = db.prepare('SELECT COUNT(*) as count FROM users');
+    const userCount = userStmt.all();
+    if (!userCount || userCount[0].count === 0) {
+      const bcrypt = require('bcryptjs');
+      const hash1 = bcrypt.hashSync('Kannu@1984!@#', 10);
+      const hash2 = bcrypt.hashSync('admin123', 10);
+      db.prepare(`
+        INSERT INTO users (username, password_hash, full_name, role, is_active)
+        VALUES 
+          ('adminbalajisumit', ?, 'Sumit (Owner)', 'owner', 1),
+          ('admin', ?, 'Kanhaiya Sharma (Owner)', 'owner', 1)
+      `).run(hash1, hash2);
+    }
+  } catch (err) {
+    // Graceful fallback
+  }
 }
 
 function queryAll(sql, params = []) {
